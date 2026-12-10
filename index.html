@@ -565,7 +565,7 @@ function openProfile(id){
   const pr=c.g==='W'?'she':'he';
   const facts=[['Nominations',String(c.n),'big'],['Field',c.field],['Gender',c.g==='W'?'Woman':'Man'],['Age range',c.age||'Not stated'],['Base',c.baseDetail||c.base||'Not stated'],['Region',c.region],['Engagement confidence',c.conf+' (out of 5, per nominator)'],['Would give beyond the fee',c.give]];
   const dl=el('dl',{class:'facts'});facts.forEach(([k,v,cls])=>dl.append(el('div',{class:cls||null},el('dt',{text:k}),el('dd',{text:v}))));
-  const by=el('ul',{class:'byl'},...c.by.map(b=>{const p=PEOPLE[b.name];return el('li',null,el('time',{text:fmt(b.date)}),el('div',null,el('strong',{text:b.name+(b.note?', '+b.note:'')+(b.co?' (named as co-nominator, not counted)':'')}),p?el('small',{text:p.detail}):null))}));
+  const by=el('ul',{class:'byl'},...c.by.map(b=>{const p=PEOPLE[b.name];return el('li',null,el('time',{text:fmt(b.date)}),el('div',null,(()=>{const u=b.u?safeUrl(b.u):null;const s=el('strong',null,u?el('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:b.name}):document.createTextNode(b.name));if(b.note||b.co)s.appendChild(document.createTextNode((b.note?', '+b.note:'')+(b.co?' (named as co-nominator, not counted)':'')));return s})(),p?el('small',{text:p.detail}):null))}));
   const links=c.links.map(l=>({t:l.t,u:safeUrl(l.u)})).filter(l=>l.u);
   pBody.replaceChildren(...[
     el('div',{class:'phead'},mono(c),el('div',null,el('h2',{id:'pName',text:c.name}),el('p',{text:c.fieldDetail}))),

@@ -574,7 +574,7 @@ function openProfile(id){
     block('Relationship to nominators',c.relationship),
     block('Expertise C100 lacks',c.expertise),
     block('Mission alignment',c.mission),
-    block('Points to confirm',c.confirm,'confirm'),
+    block('Flags',c.confirm,'confirm'),
     links.length?el('section',{class:'psec'},el('h3',{text:'Public links'}),el('ul',null,...links.map(l=>el('li',null,el('a',{href:l.u,target:'_blank',rel:'noopener noreferrer',text:l.t})))),c.linkNote?el('p',{text:c.linkNote}):null):(c.linkText?el('section',{class:'psec'},el('h3',{text:'Links provided'}),el('p',{text:c.linkText})):null),
     dl,
     el('section',{class:'psec'},el('h3',{text:'Nominated by'}),by),

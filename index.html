@@ -307,7 +307,7 @@ body.locked header.top nav,body.locked main,body.locked aside,body.locked .tip{d
         <div><b>Likely engagement</b><span>Active in years 1 and 2</span></div>
       </div>
       <p style="margin:0;color:var(--ink2)">A reviewer's total is out of 20. Each reviewer also gives a recommendation:</p>
-      <ul class="recdef"><li><b>Advance:</b> recommend to the board.</li><li><b>Hold:</b> undecided; discuss in the live review.</li><li><b>Decline:</b> don't recommend this cycle.</li></ul>
+      <ul class="recdef"><li><b>Advance:</b> recommend to the board.</li><li><b>Hold:</b> undecided; discuss in the group review.</li><li><b>Decline:</b> don't recommend this cycle.</li></ul>
       <p style="color:var(--muted);font-size:14px;margin-top:12px">Totals and averages count only reviewers who scored all four criteria.</p>
     </div>
   </div>
@@ -418,7 +418,7 @@ function hideTip(){tip.classList.remove('on')}
 /* overview */
 const W=C.filter(c=>c.g==='W').length, nominators=new Set(counted.map(n=>n.nominator)).size;
 [[C.length,'candidates'],[counted.length,'nominations'],[nominators,'nominators'],[W+' / '+(C.length-W),'women / men']].forEach(([v,l])=>$('kpis').append(el('div',{class:'kpi'},el('b',{text:String(v)}),el('span',{text:l}))));
-[['Dec 11','Fri','Committee review begins','Reviewers start reading the candidate files and scoring.'],['Dec 14','Mon','Meeting times','Times for the live review rounds are set.'],['Dec 16–18','Wed–Fri','Round 1 live review','The committee talks through the field together.'],['Jan 6–8','Wed–Fri','Round 2 live review','The committee settles its recommendations.'],['Jan 11','Mon','Committee deadline','Recommendations are shared with the board.']].forEach(([d,s,t,p])=>$('timeline').append(el('li',null,el('div',{class:'date'},el('b',{text:d}),el('small',{text:s})),el('div',null,el('strong',{text:t}),el('p',{text:p})))));
+[['Dec 11','Fri','Committee review begins','Reviewers start reading the candidate files and scoring.'],['Dec 14','Mon','Meeting times','Times for the group review sessions are set.'],['Dec 16–18','Wed–Fri','Round 1 group review','The committee talks through the field together.'],['Jan 6–8','Wed–Fri','Round 2 group review','The committee settles its recommendations.'],['Jan 11','Mon','Committee deadline','Recommendations are shared with the board.']].forEach(([d,s,t,p])=>$('timeline').append(el('li',null,el('div',{class:'date'},el('b',{text:d}),el('small',{text:s})),el('div',null,el('strong',{text:t}),el('p',{text:p})))));
 D.obs.forEach(o=>$('obs').append(el('li',{text:o})));
 $('src').textContent=D.source;
 
@@ -623,7 +623,7 @@ function build(){
       for(let v=1;v<=5;v++){const i=el('input',{type:'radio',name:c.id+'-'+k,value:String(v),disabled:'','aria-label':lab+' '+v+' of 5'});i.addEventListener('change',()=>edit(c.id,{[k]:v}));g.append(el('label',null,i,el('span',{text:String(v)})));(inputs[k]=inputs[k]||[]).push(i)}
       fs.append(g);grid.append(fs)});
     const rf=el('fieldset',{class:'crit-in'},el('legend',{text:'Recommendation'}));const rg=el('div',{class:'seg5'});
-    const RDEF={Advance:'Recommend to the board',Hold:'Undecided; discuss in the live review',Decline:'Don\'t recommend this cycle'};
+    const RDEF={Advance:'Recommend to the board',Hold:'Undecided; discuss in the group review',Decline:'Don\'t recommend this cycle'};
     RECS.forEach(r=>{const i=el('input',{type:'radio',name:c.id+'-rec',value:r,disabled:'','aria-label':r+': '+RDEF[r]});i.addEventListener('change',()=>edit(c.id,{rec:r}));rg.append(el('label',{title:RDEF[r]},i,el('span',{text:r})));(inputs.rec=inputs.rec||[]).push(i)});
     rf.append(rg);grid.append(rf);
     const ta=el('textarea',{'aria-label':'Comments on '+c.key,placeholder:'Comments (optional)',disabled:'',maxlength:'2000'});

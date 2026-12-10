@@ -47,7 +47,7 @@ button,input,select{font:inherit;color:inherit}
 .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:700;letter-spacing:-.01em}
 .hero h1 span{display:block;color:var(--redInk)}
 .lede{font-size:clamp(17px,2vw,20px);color:var(--ink2);max-width:62ch;margin:18px 0 0}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
 .kpi{border:1.5px solid var(--red);border-radius:6px;padding:16px 18px;background:var(--surface)}
 .kpi b{display:block;font-size:40px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
 .kpi span{display:block;margin-top:8px;color:var(--ink2);font-size:14px}
@@ -231,7 +231,7 @@ footer b{color:var(--redInk)}
 @media (max-width:600px){
   .wrap{padding:0 16px}.band{padding:40px 0}
   .top .wrap{gap:10px;min-height:58px}.top img{height:26px}.top nav a{padding:10px 8px;font-size:14px}
-  .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:32px}
+  .kpis{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:32px}
   .charts{grid-template-columns:1fr}.crit{grid-template-columns:1fr}
   .tl li{grid-template-columns:76px 1fr;gap:12px}
   .facts{grid-template-columns:1fr 1fr}.pbody{padding:20px 18px 40px}
@@ -417,7 +417,7 @@ function hideTip(){tip.classList.remove('on')}
 
 /* overview */
 const W=C.filter(c=>c.g==='W').length, nominators=new Set(counted.map(n=>n.nominator)).size;
-[[C.length,'candidates'],[counted.length,'nominations'],[nominators,'nominators'],[W+' / '+(C.length-W),'women / men']].forEach(([v,l])=>$('kpis').append(el('div',{class:'kpi'},el('b',{text:String(v)}),el('span',{text:l}))));
+[[C.length,'candidates'],[nominators,'nominators'],[W+' / '+(C.length-W),'women / men']].forEach(([v,l])=>$('kpis').append(el('div',{class:'kpi'},el('b',{text:String(v)}),el('span',{text:l}))));
 [['Dec 11','Fri','Committee review begins','Reviewers start reading the candidate files and scoring.'],['Dec 14','Mon','Meeting times','Times for the group review sessions are set.'],['Dec 16–18','Wed–Fri','Round 1 group review','The committee talks through the field together.'],['Jan 6–8','Wed–Fri','Round 2 group review','The committee settles its recommendations.'],['Jan 11','Mon','Committee deadline','Recommendations are shared with the board.']].forEach(([d,s,t,p])=>$('timeline').append(el('li',null,el('div',{class:'date'},el('b',{text:d}),el('small',{text:s})),el('div',null,el('strong',{text:t}),el('p',{text:p})))));
 D.obs.forEach(o=>$('obs').append(el('li',{text:o})));
 $('src').textContent=D.source;

@@ -6,12 +6,13 @@
  * Execute as: Me, Who has access: Anyone.
  *
  * The sheet's Reviewers tab is the access list. A row with Active set to No loses access at once.
- * Candidate profiles are read from a private JSON file in the owner's Google Drive (DATA_FILE_ID).
+ * Candidate profiles are read from a private JSON file in the owner's Google Drive: the file named in
+ * the Config tab's cell B1, or DATA_FILE_ID if that cell is empty.
  * Nothing here is shared publicly: the web page holds no candidate data and only gets it
  * after a reviewer signs in with a one-time code sent to their email.
  */
 
-var DATA_FILE_ID = '1ZhRkh6MyctcV0zhp1uq7KtNf2sF1JzWh';
+var DATA_FILE_ID = '1D5PY2I-vTycB4olMqLAoZ22RufkbwQ97';
 var SESSION_END = new Date('2027-01-12T08:00:00Z'); // sign-ins last through Jan 11, 2027 (Pacific)
 var CODE_SECONDS = 600;                              // a code works for 10 minutes
 var MAX_TRIES = 5;                                   // wrong guesses before a code stops working
@@ -197,24 +198,37 @@ function writeTable_(D) {
   sh.setFrozenRows(1);
 }
 
+function dataFileId_() {
+  // The Config tab's cell B1 can name a newer data file, so the data can change without a redeploy.
+  try {
+    var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Config');
+    if (sh) {
+      var v = String(sh.getRange('B1').getValue()).trim();
+      if (/^[A-Za-z0-9_-]{20,}$/.test(v)) return v;
+    }
+  } catch (err) {}
+  return DATA_FILE_ID;
+}
+
 function candidates_() {
+  var id = dataFileId_(), pre = 'data:' + id + ':';
   var cache = CacheService.getScriptCache();
-  var parts = Number(cache.get('data:n') || 0);
+  var parts = Number(cache.get(pre + 'n') || 0);
   if (parts) {
-    var keys = []; for (var i = 0; i < parts; i++) keys.push('data:' + i);
+    var keys = []; for (var i = 0; i < parts; i++) keys.push(pre + i);
     var got = cache.getAll(keys);
     if (Object.keys(got).length === parts) return JSON.parse(keys.map(function (k) { return got[k]; }).join(''));
   }
-  var text = DriveApp.getFileById(DATA_FILE_ID).getBlob().getDataAsString('UTF-8');
+  var text = DriveApp.getFileById(id).getBlob().getDataAsString('UTF-8');
   var chunk = 30000, put = {}, n = Math.ceil(text.length / chunk);
-  for (var j = 0; j < n; j++) put['data:' + j] = text.slice(j * chunk, (j + 1) * chunk);
-  try { cache.putAll(put, 3600); cache.put('data:n', String(n), 3600); } catch (err) {}
+  for (var j = 0; j < n; j++) put[pre + j] = text.slice(j * chunk, (j + 1) * chunk);
+  try { cache.putAll(put, 3600); cache.put(pre + 'n', String(n), 3600); } catch (err) {}
   return JSON.parse(text);
 }
 
-/** Run this from the editor after you replace the candidate data file, so the page shows the new version at once. */
+/** Run this from the editor if the page ever needs to reread the candidate data at once. */
 function clearDataCache() {
-  CacheService.getScriptCache().remove('data:n');
+  CacheService.getScriptCache().remove('data:' + dataFileId_() + ':n');
 }
 
 /* ---------- helpers ---------- */

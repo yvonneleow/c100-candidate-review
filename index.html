@@ -175,6 +175,9 @@ body.open{overflow:hidden}
 .confirm{border:1.5px solid var(--red);border-radius:8px;padding:14px 18px;background:var(--surface)}
 .confirm h3{border:0;padding:0}
 .eng{background:var(--band);border-radius:8px;padding:12px 16px;font-size:15px}
+.dd{border:1.5px solid var(--ink);border-radius:8px;padding:14px 18px;background:var(--surface)}
+.dd h3{border:0;padding:0}
+.dd .pending{color:var(--muted);font-style:italic}
 footer{border-top:6px solid var(--yellow);background:var(--band);padding:28px 0;font-size:14px;color:var(--ink2)}
 footer b{color:var(--redInk)}
 .tip{position:fixed;z-index:60;pointer-events:none;max-width:300px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgb(0 0 0/.18);opacity:0;transition:opacity .1s}
@@ -567,6 +570,7 @@ function openProfile(id){
   pBody.replaceChildren(...[
     el('div',{class:'phead'},mono(c),el('div',null,el('h2',{id:'pName',text:c.name}),el('p',{text:c.fieldDetail}))),
     el('p',{class:'plead',text:c.lead}),
+    block('C100 due diligence',c.dd,'dd')||el('section',{class:'psec dd'},el('h3',{text:'C100 due diligence'}),el('p',{class:'pending',text:'Due diligence in progress.'})),
     c.eng?el('p',{class:'eng'},el('strong',{text:'C100 engagement: '}),c.eng):null,
     c.roles?el('section',{class:'psec'},el('h3',{text:'Current roles, per nominators'}),el('p',{text:c.roles})):null,
     c.pillars?el('section',{class:'psec'},el('h3',{text:'Program pillars'}),el('p',{text:c.pillars})):null,

@@ -157,7 +157,7 @@ body.open{overflow:hidden}
 .phead h2{font-size:clamp(26px,3.4vw,34px)}
 .phead p{margin:4px 0 0;color:var(--ink2)}
 .plead{font-size:18px;margin:20px 0;color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 24px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 24px}
 .facts div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--surface)}
 .facts dt{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .facts dd{margin:3px 0 0;font-size:15px;font-weight:600}
@@ -385,7 +385,8 @@ body.locked header.top nav,body.locked main,body.locked aside,body.locked .tip{d
     <button class="btn" id="pPrev">‹ Previous</button>
     <button class="btn" id="pNext">Next ›</button>
     <span class="sp" id="pPos"></span>
-    <button class="btn pri" id="pClose">Close</button>
+    <a class="btn pri" id="pScore" href="#score" style="display:inline-flex;align-items:center;text-decoration:none">Score</a>
+    <button class="btn" id="pClose">Close</button>
   </div>
   <div class="pbody" id="pBody"></div>
 </aside>
@@ -565,10 +566,8 @@ function openProfile(id){
   const links=c.links.map(l=>({t:l.t,u:safeUrl(l.u)})).filter(l=>l.u);
   pBody.replaceChildren(...[
     el('div',{class:'phead'},mono(c),el('div',null,el('h2',{id:'pName',text:c.name}),el('p',{text:c.fieldDetail}))),
-    el('p',{class:'plead',text:c.lead}),dl,
-    el('p',null,el('a',{class:'btn pri',href:'#score-'+c.id,style:'display:inline-flex;align-items:center;text-decoration:none',text:'Score '+c.key})),
+    el('p',{class:'plead',text:c.lead}),
     c.eng?el('p',{class:'eng'},el('strong',{text:'C100 engagement: '}),c.eng):null,
-    el('section',{class:'psec'},el('h3',{text:'Nominated by'}),by),
     c.roles?el('section',{class:'psec'},el('h3',{text:'Current roles, per nominators'}),el('p',{text:c.roles})):null,
     c.pillars?el('section',{class:'psec'},el('h3',{text:'Program pillars'}),el('p',{text:c.pillars})):null,
     block('How '+pr+' would diversify membership',c.diversify),
@@ -577,7 +576,10 @@ function openProfile(id){
     block('Mission alignment',c.mission),
     block('Points to confirm',c.confirm,'confirm'),
     links.length?el('section',{class:'psec'},el('h3',{text:'Public links'}),el('ul',null,...links.map(l=>el('li',null,el('a',{href:l.u,target:'_blank',rel:'noopener noreferrer',text:l.t})))),c.linkNote?el('p',{text:c.linkNote}):null):(c.linkText?el('section',{class:'psec'},el('h3',{text:'Links provided'}),el('p',{text:c.linkText})):null),
+    dl,
+    el('section',{class:'psec'},el('h3',{text:'Nominated by'}),by),
     el('p',{style:'font-size:13px;color:var(--muted);margin-top:28px',text:'Summarizes what nominators wrote. Not independently verified.'})].filter(Boolean));
+  const ps=$('pScore');ps.href='#score-'+c.id;ps.setAttribute('aria-label','Score '+c.key);
   const list=shown.includes(c)?shown:C,i=list.indexOf(c);
   $('pPos').textContent=(i+1)+' of '+list.length;$('pPrev').disabled=i<=0;$('pNext').disabled=i>=list.length-1;
   $('pPrev').onclick=()=>{if(i>0)location.replace('#c-'+list[i-1].id)};$('pNext').onclick=()=>{if(i<list.length-1)location.replace('#c-'+list[i+1].id)};

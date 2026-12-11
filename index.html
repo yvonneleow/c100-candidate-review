@@ -178,6 +178,12 @@ body.open{overflow:hidden}
 .dd{border:1.5px solid var(--ink);border-radius:8px;padding:14px 18px;background:var(--surface)}
 .dd h3{border:0;padding:0}
 .dd .pending{color:var(--muted);font-style:italic}
+.dd .ddnote{color:var(--muted);font-size:.9em;margin:4px 0 8px}
+.dd sup{font-size:.72em;margin-left:2px}
+.dd sup a{text-decoration:none;font-weight:600}
+.dd .ddsrc-h{font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:12px 0 4px}
+.dd ol.ddsrc{font-size:.85em;margin:0;padding-left:1.4em}
+.dd ol.ddsrc a{word-break:break-word}
 footer{border-top:6px solid var(--yellow);background:var(--band);padding:28px 0;font-size:14px;color:var(--ink2)}
 footer b{color:var(--redInk)}
 .tip{position:fixed;z-index:60;pointer-events:none;max-width:300px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;box-shadow:0 6px 20px rgb(0 0 0/.18);opacity:0;transition:opacity .1s}
@@ -558,6 +564,10 @@ renderList();
 /* profile panel */
 const panel=$('panel'),pBody=$('pBody');let cur=null,lastFocus=null;
 function block(title,s,cls){if(!s||(!s.para&&!(s.bullets||[]).length))return null;const d=el('section',{class:'psec'+(cls?' '+cls:'')},el('h3',{text:title}));if(s.para)d.append(el('p',{text:s.para}));if(s.bullets&&s.bullets.length)d.append(el('ul',null,...s.bullets.map(b=>el('li',{text:b}))));return d}
+function ddBlock(dd){const d=el('section',{class:'psec dd'},el('h3',{text:'C100 due diligence'}));if(!dd||!(dd.items||[]).length){d.append(el('p',{class:'pending',text:'Due diligence in progress.'}));return d}
+if(dd.note)d.append(el('p',{class:'ddnote',text:dd.note}));const srcs=[],idx={};const ul=el('ul');
+dd.items.forEach(it=>{const li=el('li',{text:it.t});(it.src||[]).forEach(x=>{const u=safeUrl(x.u);if(!u)return;if(!(u in idx)){srcs.push({l:x.l,u});idx[u]=srcs.length}li.append(el('sup',null,el('a',{href:u,target:'_blank',rel:'noopener noreferrer',title:x.l,text:String(idx[u])})))});ul.append(li)});d.append(ul);
+if(srcs.length){d.append(el('h4',{class:'ddsrc-h',text:'Sources'}));d.append(el('ol',{class:'ddsrc'},...srcs.map(x=>el('li',null,el('a',{href:x.u,target:'_blank',rel:'noopener noreferrer',text:x.l})))))}return d}
 function safeUrl(u){try{const x=new URL(u);return x.protocol==='https:'||x.protocol==='http:'?x.href:null}catch(e){return null}}
 function openProfile(id){
   const c=byId[id];if(!c){closeProfile(true);return}
@@ -570,7 +580,7 @@ function openProfile(id){
   pBody.replaceChildren(...[
     el('div',{class:'phead'},mono(c),el('div',null,el('h2',{id:'pName',text:c.name}),el('p',{text:c.fieldDetail}))),
     el('p',{class:'plead',text:c.lead}),
-    block('C100 due diligence',c.dd,'dd')||el('section',{class:'psec dd'},el('h3',{text:'C100 due diligence'}),el('p',{class:'pending',text:'Due diligence in progress.'})),
+    ddBlock(c.dd),
     c.eng?el('p',{class:'eng'},el('strong',{text:'C100 engagement: '}),c.eng):null,
     c.roles?el('section',{class:'psec'},el('h3',{text:'Current roles, per nominators'}),el('p',{text:c.roles})):null,
     c.pillars?el('section',{class:'psec'},el('h3',{text:'Program pillars'}),el('p',{text:c.pillars})):null,

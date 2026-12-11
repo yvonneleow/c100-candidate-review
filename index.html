@@ -566,8 +566,8 @@ renderList();
 /* profile panel */
 const panel=$('panel'),pBody=$('pBody');let cur=null,lastFocus=null;
 function block(title,s,cls){if(!s||(!s.para&&!(s.bullets||[]).length))return null;const d=el('section',{class:'psec'+(cls?' '+cls:'')},el('h3',{text:title}));if(s.para)d.append(el('p',{text:s.para}));if(s.bullets&&s.bullets.length)d.append(el('ul',null,...s.bullets.map(b=>el('li',{text:b}))));return d}
-function ddBlock(dd,eng){const d=el('section',{class:'psec dd'},el('h3',{text:'C100 due diligence'}));
-const engPart=()=>{d.append(el('h4',{class:'ddsub',text:'C100 engagement'}),eng?el('p',{text:eng}):el('p',{class:'pending',text:'None recorded so far.'}))};
+function ddBlock(dd,eng,prior){const d=el('section',{class:'psec dd'},el('h3',{text:'C100 due diligence'}));
+const engPart=()=>{d.append(el('h4',{class:'ddsub',text:'C100 engagement'}),eng?el('p',{text:eng}):el('p',{class:'pending',text:'None recorded so far.'}));if(prior)d.append(el('h4',{class:'ddsub',text:'Prior nominations'}),el('p',{text:prior}))};
 if(!dd||!(dd.items||[]).length){d.append(el('h4',{class:'ddsub',text:'In the news'}),el('p',{class:'pending',text:'News review in progress.'}));engPart();return d}
 d.append(el('h4',{class:'ddsub',text:'In the news'}));
 if(dd.note)d.append(el('p',{class:'ddnote',text:dd.note}));const srcs=[],idx={};const ul=el('ul');
@@ -586,7 +586,7 @@ function openProfile(id){
     el('div',{class:'phead'},mono(c),el('div',null,el('h2',{id:'pName',text:c.name}),el('p',{text:c.fieldDetail}))),
     el('p',{class:'plead',text:c.lead}),
     c.li&&safeUrl(c.li)?el('p',{class:'pli'},el('a',{href:safeUrl(c.li),target:'_blank',rel:'noopener noreferrer',text:'LinkedIn profile'})):null,
-    ddBlock(c.dd,c.eng),
+    ddBlock(c.dd,c.eng,c.prior),
         c.roles?el('section',{class:'psec'},el('h3',{text:'Current roles, per nominators'}),el('p',{text:c.roles})):null,
     block('How '+pr+' would diversify membership',c.diversify),
     block('Relationship to nominators',c.relationship),

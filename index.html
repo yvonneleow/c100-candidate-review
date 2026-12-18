@@ -430,7 +430,7 @@ function hideTip(){tip.classList.remove('on')}
 /* overview */
 const W=C.filter(c=>c.g==='W').length, nominators=new Set(counted.map(n=>n.nominator)).size;
 [[C.length,'candidates'],[nominators,'nominators'],[W+' / '+(C.length-W),'women / men']].forEach(([v,l])=>$('kpis').append(el('div',{class:'kpi'},el('b',{text:String(v)}),el('span',{text:l}))));
-[['Dec 11','Fri','Committee review begins','Reviewers start reading the candidate files and scoring.'],['Dec 14','Mon','Meeting times','Times for the group review sessions are set.'],['Dec 16–18','Wed–Fri','Round 1 group review','The committee talks through the field together.'],['Jan 6–8','Wed–Fri','Round 2 group review','The committee settles its recommendations.'],['Jan 11','Mon','Committee deadline','Recommendations are shared with the board.']].forEach(([d,s,t,p])=>$('timeline').append(el('li',null,el('div',{class:'date'},el('b',{text:d}),el('small',{text:s})),el('div',null,el('strong',{text:t}),el('p',{text:p})))));
+[['Dec 11','Fri','Committee review begins','Reviewers start reading the candidate files and scoring.'],['Dec 14','Mon','Meeting times','Times for the group review sessions are set.'],['Dec 16–18','Wed–Fri','Round 1 group review','The committee talks through the field together.'],['Jan 6–8','Wed–Fri','Round 2 group review','The committee settles its recommendations.'],['Jan 17','Sun','Committee deadline','Recommendations are shared with the board.']].forEach(([d,s,t,p])=>$('timeline').append(el('li',null,el('div',{class:'date'},el('b',{text:d}),el('small',{text:s})),el('div',null,el('strong',{text:t}),el('p',{text:p})))));
 D.obs.forEach(o=>$('obs').append(el('li',{text:o})));
 $('src').textContent=D.source;
 

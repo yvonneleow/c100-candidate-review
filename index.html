@@ -374,7 +374,7 @@ body.locked header.top nav,body.locked main,body.locked aside,body.locked .tip{d
     <div class="sec-h"><h2>Score the <span>candidates</span></h2></div>
     <p class="sub">Score each candidate from 1 to 5 on the four criteria and pick a recommendation. Only you and the page's owner can see your scores.</p>
     <p id="sWho" class="who" hidden></p>
-    <div class="autosave"><b>Your answers save automatically.</b> When you finish a candidate, press <b>Submit</b> to mark it done. To change a submitted score, press <b>Edit</b>. To remove a score, press <b>Clear my score</b>.</div>
+    <div class="autosave"><b>Your answers save automatically.</b> Scores are optional: you can Advance, Hold or Decline a candidate without scoring. When you finish a candidate, press <b>Submit</b> to mark it done. To change a submitted score, press <b>Edit</b>. To remove a score, press <b>Clear my score</b>.</div>
     <div id="sNotice" class="notice" hidden></div>
     <div id="results" class="res" hidden></div>
     <div class="sbar" id="sbar"><span><b id="sDone">0</b> of <b id="sTotal">20</b> submitted</span><div class="prog"><i id="sProg"></i></div><span class="state" id="sState">Loading your scores…</span></div>
@@ -633,7 +633,8 @@ const hasAny=e=>CRIT.some(([k])=>e[k]>=1)||!!e.rec||!!(e.note&&e.note.trim());
 function state(t){$('sState').textContent=t}
 function notice(t){const n=$('sNotice');if(!t){n.hidden=true;return}n.hidden=false;n.textContent=t}
 function setRO(ro){S.ro=ro;order.forEach(c=>paint(c.id))}
-const isSub=e=>!!e.sub&&complete(e);
+const ready=e=>!!e&&RECS.includes(e.rec);
+const isSub=e=>!!e.sub&&ready(e);
 function build(){
   const list=$('slist');$('sTotal').textContent=String(order.length);
   order.forEach(c=>{
@@ -666,18 +667,18 @@ function paint(id){const r=rows[id],e=entry(id);
   if(document.activeElement!==r.ta)r.ta.value=e.note||'';
   const t=total(e),n=CRIT.filter(([k])=>e[k]>=1).length;
   r.tot.firstChild.textContent=n?String(t):'–';r.tot.lastChild.textContent=n===4?'of 20':(n+' of 4 scored');
-  r.row.classList.toggle('done',complete(e));
+  r.row.classList.toggle('done',ready(e));
   const any=hasAny(e),locked=isSub(e),off=S.ro||!S.loaded;
   CRIT.forEach(([k])=>r.inputs[k].forEach(i=>i.disabled=off||locked));r.inputs.rec.forEach(i=>i.disabled=off||locked);r.ta.disabled=off||locked;
   r.row.classList.toggle('locked',locked);
-  r.clr.disabled=off||locked||!any;r.sb.hidden=locked;r.sb.disabled=off||!complete(e);r.eb.hidden=!locked;r.eb.disabled=off;
+  r.clr.disabled=off||locked||!any;r.sb.hidden=locked;r.sb.disabled=off||!ready(e);r.eb.hidden=!locked;r.eb.disabled=off;
   r.rs.classList.toggle('ok',locked);
-  r.rs.textContent=locked?'✓ Submitted':(complete(e)?'Saved automatically. Press Submit when you\'re done.':(any?'Saved automatically. Finish all four scores and a recommendation to submit.':''))}
+  r.rs.textContent=locked?'✓ Submitted':(ready(e)?'Saved automatically. Press Submit when you\'re done.':(any?'Saved automatically. Pick a recommendation to submit. Scores are optional.':''))}
 function paintAll(){order.forEach(c=>paint(c.id));const d=order.filter(c=>isSub(entry(c.id))).length;$('sDone').textContent=String(d);$('sProg').style.width=(d/order.length*100)+'%'}
 function clearScore(id){if(S.ro||!S.loaded)return;S.pending[id]={__clear:true};paint(id);
   const d=order.filter(c=>isSub(entry(c.id))).length;$('sDone').textContent=String(d);$('sProg').style.width=(d/order.length*100)+'%';
   state('Saving…');clearTimeout(S.timer);S.timer=setTimeout(save,300)}
-function edit(id,patch,typing){if(S.ro||!S.loaded)return;S.pending[id]=Object.assign({},S.pending[id]||{},patch);if(!typing)paint(id);else{const r=rows[id];r.row.classList.toggle('done',complete(entry(id)))}
+function edit(id,patch,typing){if(S.ro||!S.loaded)return;S.pending[id]=Object.assign({},S.pending[id]||{},patch);if(!typing)paint(id);else{const r=rows[id];r.row.classList.toggle('done',ready(entry(id)))}
   const d=order.filter(c=>isSub(entry(c.id))).length;$('sDone').textContent=String(d);$('sProg').style.width=(d/order.length*100)+'%';
   state('Saving…');clearTimeout(S.timer);S.timer=setTimeout(save,typing?1200:500)}
 async function save(retried){
